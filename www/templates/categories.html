@@ -1,0 +1,11 @@
+<ion-view view-title="Kategori Produk">
+    <ion-content>
+        <ion-list class="card">
+            <ion-item ng-repeat="category in categories" class="item-avatar-left item-text-wrap" ui-sref="app.category({categoryID: category.slug,categoryName: category.name})">
+                <img src="{{category.image}}"/>
+                <h2>{{category.name}}</h2>
+                <p>{{category.description}}</p>
+            </ion-item>
+        </ion-list>
+    </ion-content>
+</ion-view>

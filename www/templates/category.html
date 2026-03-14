@@ -1,0 +1,39 @@
+<ion-view >
+    <ion-nav-title>Produk - {{categoryName}} </ion-nav-title>
+    <!-- <div class='bar bar-subheader bar-stable'>
+        <h1 class="title">Cari</h1>
+        <div class="buttons">
+        <button class="button button-icon ion-android-search" ng-click="showFilterBar()"></button>
+        </div>     
+    </div>-->
+    <ion-content >
+        <ion-refresher pulling-text="Perbaharui" on-refresh="doRefresh()"></ion-refresher>
+        <ion-list >
+            <div ng-repeat="product in products">
+            <ion-item  ng-if= "(product.stock_quantity == null || product.stock_quantity > 0) && product.in_stock==true" class="item-thumbnail-left item-button-right"  ng-class="{active: isGroupShown(product)}">
+                <img ui-sref="app.product({productID: product.id})" ng-src="{{product.featured_src}}"/>
+                <i ng-click="toggleGroup(product)">
+                <h2 >{{product.title}}</h2>
+                <p>{{product.categories[0]}}</p><br><span ng-bind-html="product.price_html"></span> <span ng-if="product.variations.length < 1" >  &mdash; Stok : {{product.stock_quantity}}</span>
+                <p><span ng-if="product.variations.length < 1" >Keep : {{product.keep_qty}} | Sisa : {{product.stock_quantity-product.keep_qty}}</span></p>
+                </i>
+                <button ng-if="product.variations.length < 1 && userData" class="button button-assertive" ng-click=addToCart(product)>
+                    <i  class="icon ion-android-cart"></i>
+                </button>
+            </ion-item>
+            
+            <ion-item  class="item-accordion  item-button-right" ng-repeat="variation in product.variations" ng-if = "variation.stock_quantity > 0" ng-show="isGroupShown(product)">
+                    <p ><b>{{product.attributes[0].name}}  &mdash; <i class="capitalize" ng-repeat="vaAttribute in variation.attributes">{{vaAttribute.option}}</i></b>
+                    <br>Stok : {{variation.stock_quantity}} Keep : {{variation.keep_qty}} Sisa : {{variation.stock_quantity - variation.keep_qty}}</p>
+                    <button ng-if="userData" class="button button-assertive" ng-click=addToCartVariation(product,variation)>
+                        <i  class="icon ion-android-cart"></i>
+                    </button>
+            </ion-item>
+         
+            </div>
+        </ion-list>
+         <ion-infinite-scroll on-infinite="loadMore()" ng-if="canLoadMore" immediate-check="false">
+        </ion-infinite-scroll>
+    </ion-content>
+
+</ion-view>

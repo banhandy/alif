@@ -1,0 +1,185 @@
+<ion-view view-title="Checkout">
+<div class='bar bar-subheader bar-assertive'>
+  <h1 class="title">Checkout</h1>
+</div>
+<ion-content class="has-subheader padding">
+<form name="myForm" novalidate>
+<div class="list list-inset">
+  <div class="item item-divider">
+    Informasi Penagihan
+  </div>
+  <label class="item item-input item-floating-label">
+    <span class="input-label">Nama Depan <font color = 'red'>*</font></span>
+    <input type="text" placeholder="Nama Depan" ng-model="newOrder.billing.first_name" required>
+  </label>
+  <label class="item item-input item-floating-label">
+    <span class="input-label">Nama Belakang</span>
+    <input type="text" placeholder="Nama Belakang" ng-model="newOrder.billing.last_name" >
+  </label>
+  <label class="item item-input item-floating-label">
+    <span class="input-label">ALamat 1 <font color = 'red'>*</font></span>
+    <input type="text" placeholder="Alamat 1" ng-model="newOrder.billing.address_1" required>
+  </label>
+  <label class="item item-input item-floating-label">
+    <span class="input-label">ALamat 2</span>
+    <input type="text" placeholder="Alamat 2" ng-model="newOrder.billing.address_2">
+  </label>
+  <label class="item item-input item-select">
+    <span class="input-label">Negara <font color = 'red'>*</font></span>
+    <select ng-model="newOrder.billing.country" required>
+      <option value="ID" selected>Indonesia</option>
+    </select>
+  </label>
+  <label class="item item-input item-select">
+    <span class="input-label">Provinsi <font color = 'red'>*</font></span>
+    <select ng-model="newOrder.billing.state" required>
+      <option value="AC">Daerah Istimewa Aceh</option>
+      <option value="SU">Sumatera Utara</option>
+      <option value="SB">Sumatera Barat</option>
+      <option value="RI">Riau</option>
+      <option value="KR">Kepulauan Riau</option>
+      <option value="JA">Jambi</option>
+      <option value="SS">Sumatera Selatan</option>
+      <option value="BB">Bangka Belitung</option>
+      <option value="BE">Bengkulu</option>
+      <option value="LA">Lampung</option>
+      <option value="JK">DKI Jakarta</option>
+      <option value="JB">Jawa Barat</option>
+      <option value="BT">Banten</option>
+      <option value="JT">Jawa Tengah</option>
+      <option value="JI" selected>Jawa Timur</option>
+      <option value="YO">Daerah Istimewa Yogyakarta</option>
+      <option value="BA">Bali</option>
+      <option value="NB">Nusa Tenggara Barat</option>
+      <option value="NT">Nusa Tenggara Timur</option>
+      <option value="KB">Kalimantan Barat</option>
+      <option value="KT">Kalimantan Tengah</option>
+      <option value="KI">Kalimantan Timur</option>
+      <option value="KS">Kalimantan Selatan</option>
+      <option value="KU">Kalimantan Utara</option>
+      <option value="SA">Sulawesi Utara</option>
+      <option value="ST">Sulawesi Tengah</option>
+      <option value="SG">Sulawesi Tenggara</option>
+      <option value="SR">Sulawesi Barat</option>
+      <option value="SN">Sulawesi Selatan</option>
+      <option value="GO">Gorontalo</option>
+      <option value="MA">Maluku</option>
+      <option value="MU">Maluku Utara</option>
+      <option value="PA">Papua</option>
+      <option value="PB">Papua Barat</option>
+    </select>
+  </label>
+  <label class="item item-input item-floating-label">
+    <span class="input-label">Kota <font color = 'red'>*</font></span>
+    <input type="text" placeholder="Kota" ng-model="newOrder.billing.city" required>
+  </label>
+  <label class="item item-input item-floating-label">
+    <span class="input-label">Kode Pos <font color = 'red'>*</font></span>
+    <input type="text" placeholder="Kode Pos" ng-model="newOrder.billing.postcode" required>
+  </label>
+  <label class="item item-input item-floating-label">
+    <span class="input-label">No. Telpon <font color = 'red'>*</font></span>
+    <input type="text" placeholder="No. Telpon" ng-model="newOrder.billing.phone" required>
+  </label>
+   <label class="item item-input item-floating-label">
+    <span class="input-label">Catatan Tambahan</span>
+    <input type="text" placeholder="Catatan Tambahan" ng-model="newOrder.billing.customer_note">
+  </label>
+  <ion-checkbox ng-model="newOrder.billingToShipping" ng-change="switchBillingToShipping()">Informasi Pengiriman Sama</ion-checkbox>
+  <div class="item item-divider" ng-hide="newOrder.billingToShipping">
+    Informasi Pengiriman
+  </div>
+  <label class="item item-input item-floating-label" ng-hide="newOrder.billingToShipping">
+    <span class="input-label">Nama Depan <font color = 'red'>*</font></span>
+    <input type="text" placeholder="Nama Depan" ng-model="newOrder.shipping.first_name" required>
+  </label>
+  <label class="item item-input item-floating-label" ng-hide="newOrder.billingToShipping">
+    <span class="input-label">Nama Belakang <font color = 'red'>*</font></span>
+    <input type="text" placeholder="Nama Belakang" ng-model="newOrder.shipping.last_name">
+  </label>
+  <label class="item item-input item-floating-label" ng-hide="newOrder.billingToShipping">
+    <span class="input-label">Alamat 1 <font color = 'red'>*</font></span>
+    <input type="text" placeholder="Alamat 1" ng-model="newOrder.shipping.address_1" required>
+  </label>
+  <label class="item item-input item-floating-label" ng-hide="newOrder.billingToShipping">
+    <span class="input-label">Alamat 2</span>
+    <input type="text" placeholder="Alamat 2" ng-model="newOrder.shipping.address_2">
+  </label>
+  <label class="item item-input item-select" ng-hide="newOrder.billingToShipping">
+    <span class="input-label">Negara <font color = 'red'>*</font></span>
+    <select ng-model="newOrder.shipping.country" required>
+      <option value="ID" selected>Indonesia</option>
+    </select>
+  </label>
+  <label class="item item-input item-select" ng-hide="newOrder.billingToShipping">
+    <span class="input-label">Provinsi <font color = 'red'>*</font></span>
+    <select ng-model="newOrder.shipping.state" required>
+       <option value="AC">Daerah Istimewa Aceh</option>
+      <option value="SU">Sumatera Utara</option>
+      <option value="SB">Sumatera Barat</option>
+      <option value="RI">Riau</option>
+      <option value="KR">Kepulauan Riau</option>
+      <option value="JA">Jambi</option>
+      <option value="SS">Sumatera Selatan</option>
+      <option value="BB">Bangka Belitung</option>
+      <option value="BE">Bengkulu</option>
+      <option value="LA">Lampung</option>
+      <option value="JK">DKI Jakarta</option>
+      <option value="JB">Jawa Barat</option>
+      <option value="BT">Banten</option>
+      <option value="JT">Jawa Tengah</option>
+      <option value="JI" selected>Jawa Timur</option>
+      <option value="YO">Daerah Istimewa Yogyakarta</option>
+      <option value="BA">Bali</option>
+      <option value="NB">Nusa Tenggara Barat</option>
+      <option value="NT">Nusa Tenggara Timur</option>
+      <option value="KB">Kalimantan Barat</option>
+      <option value="KT">Kalimantan Tengah</option>
+      <option value="KI">Kalimantan Timur</option>
+      <option value="KS">Kalimantan Selatan</option>
+      <option value="KU">Kalimantan Utara</option>
+      <option value="SA">Sulawesi Utara</option>
+      <option value="ST">Sulawesi Tengah</option>
+      <option value="SG">Sulawesi Tenggara</option>
+      <option value="SR">Sulawesi Barat</option>
+      <option value="SN">Sulawesi Selatan</option>
+      <option value="GO">Gorontalo</option>
+      <option value="MA">Maluku</option>
+      <option value="MU">Maluku Utara</option>
+      <option value="PA">Papua</option>
+      <option value="PB">Papua Barat</option>
+    </select>
+  </label>
+  <label class="item item-input item-floating-label" ng-hide="newOrder.billingToShipping">
+    <span class="input-label">Kota <font color = 'red'>*</font></span>
+    <input type="text" placeholder="Kota" ng-model="newOrder.shipping.city" required>
+</label>
+  <label class="item item-input item-floating-label" ng-hide="newOrder.billingToShipping">
+    <span class="input-label">Kode Pos <font color = 'red'>*</font></span>
+    <input type="text" placeholder="Kode Pos" ng-model="newOrder.shipping.postcode" required>
+  </label>
+  <label class="item item-input item-floating-label" ng-hide="newOrder.billingToShipping">
+    <span class="input-label">No. Telpon <font color = 'red'>*</font></span>
+    <input type="text" placeholder="No. Telpon" ng-model="newOrder.shipping.phone" required>
+  </label>
+  <div class="item item-divider">
+    Informasi Pembayaran
+  </div>
+  <label class="item item-input item-select">
+    <span class="input-label">Mode Pembayaran <font color = 'red'>*</font></span>
+    <select ng-model="newOrder.paymentMethod" required>
+      <option ng-repeat="method in paymentMethods">{{method.method_title}}</option>
+    </select>
+  </label>
+
+
+  <div class="button-bar">
+    <button class="button button-assertive button-block button-outline" ng-click="backView()">Cancel</button>
+    <button class="button button-assertive button-block" ng-disabled="myForm.$invalid" ng-click="placeOrder(newOrder)">Pesan</button>
+  </div>
+</div>
+</form>
+
+
+</ion-content>
+</ion-view>

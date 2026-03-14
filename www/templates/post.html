@@ -1,0 +1,39 @@
+Skip to content
+Personal Open source Business Explore
+Sign upSign inPricingBlogSupport
+This repository
+Search
+ Watch 33  Star 235  Fork 119 scottopolis/wpIonic
+ Code  Issues 11  Pull requests 3  Projects 0  Pulse  Graphs
+Branch: master Find file Copy pathwpIonic/www/templates/post.html
+d033287  on Dec 4, 2015
+@scottopolis scottopolis remove jsonp, tweaks
+1 contributor
+RawBlameHistory     
+38 lines (33 sloc)  1.14 KB
+<ion-view>
+	<ion-nav-title>
+  {{::post.title.rendered}}
+	</ion-nav-title>
+  <ion-content class="padding">
+  <ion-refresher on-refresh="doRefresh()"></ion-refresher>
+  	<div class="card post">
+  		<div class="item post-title">
+  		<h2 ng-bind-html="post.title.rendered"></h2>
+  		</div>
+  		<div class="item item-body" ng-if="content" ng-bind-html="content"></div>
+  	</div>
+
+      
+
+    <!--div class="item item-divider">Comments</div>
+      <ion-list ng-if="comments">
+        <ion-item ng-repeat="comment in comments">
+          <div class="item-body">
+            <h3 ng-bind-html="comment.author_name"></h3>
+            <p ng-bind-html="comment.content.rendered"></p>
+          </div>
+        </ion-item>
+      </ion-list-->
+  </ion-content>
+</ion-view>

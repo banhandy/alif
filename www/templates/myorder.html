@@ -1,0 +1,35 @@
+<ion-view >
+    <ion-nav-title>Pesananku</ion-nav-title>
+    <ion-content >
+    
+     
+        <ion-list class="list-card">
+            <div ng-repeat="order in orders" >
+            <ion-item  class="item-avatar-left item-button-right"  ng-class="{active: isGroupShown(order)}" ng-click="toggleGroup(order)">
+                 <img src="img/{{order.status}}.png" alt="{{order.status}}.png"/>
+                <h2 >Order ID : {{order.id}}</h2>
+                <p>Tanggal : {{order.created_at | limitTo : 10}} </p>
+                <br > Status = <i class="capitalize"> {{order.status}} </i><br> Total Harga= {{order.total}}
+                <br> Total Berat = {{order.total_weight}} gram
+
+                 <button ng-if="order.status == 'keep'" class="button button-assertive" ng-click=addToCart(order)>
+                    <i  class="icon ion-android-cart"></i>
+                </button>
+            </ion-item>
+            
+            <ion-item  class="item-accordion" ng-repeat="item in order.line_items" ng-show="isGroupShown(order)">
+                    <p ><h2>{{item.name}} </h2><span class="badge badge-assertive">{{item.quantity}}</span></p>
+                    <span ng-if="item.variation_name !='<br>'"><i class="capitalize" >{{item.variation_name}} </i></span>
+                    <span ng-if="item.variation_name =='<br>'"><br></span>
+                    
+            </ion-item>
+
+            </div>
+        </ion-list>
+        <ion-infinite-scroll on-infinite="loadMore()" ng-if="canLoadMore" immediate-check="false">
+        </ion-infinite-scroll>
+          </ion-content>
+        </ion-view>
+    
+  
+
