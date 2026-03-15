@@ -4,8 +4,8 @@ angular.module('starter.services',[])
         WC: function(){
             var Woocommerce = new WooCommerceAPI.WooCommerceAPI({
                 url: 'http://www.alifgalerihijab.com',
-                consumerKey: 'ck_0bdbc01b3b6fccfdf7002eeda21b589d2f7c9e99',
-                consumerSecret: 'cs_382416e8393a4d80a3fbef4a92ab8178d94a45e1'
+                consumerKey: 'ck',
+                consumerSecret: 'cs'
             });
             return Woocommerce;
         }
