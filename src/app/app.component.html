@@ -1,0 +1,109 @@
+<ion-app>
+  <ion-menu contentId="main-content" type="overlay">
+    <ion-content>
+      <div class="menu-brand">
+        <img src="assets/img/logo_banner.png" alt="Alif Galeri Hijab" />
+        <p class="menu-tagline">Pusat Grosir Jilbab &amp; Busana Wanita · Sidoarjo</p>
+      </div>
+
+      <ion-list lines="none" class="menu-list">
+        <ion-menu-toggle autoHide="false">
+          <ion-item button="true" routerLink="/home" routerDirection="root">
+            <ion-icon slot="start" name="home-outline" color="primary"></ion-icon>
+            <ion-label>Home</ion-label>
+          </ion-item>
+        </ion-menu-toggle>
+
+        <ion-menu-toggle autoHide="false">
+          <ion-item button="true" routerLink="/browse" routerDirection="root">
+            <ion-icon slot="start" name="storefront-outline" color="primary"></ion-icon>
+            <ion-label>Toko (Semua Produk)</ion-label>
+          </ion-item>
+        </ion-menu-toggle>
+
+        <ion-item button="true" (click)="openQuickSearch()">
+          <ion-icon slot="start" name="search-outline" color="primary"></ion-icon>
+          <ion-label>Cari Produk Cepat</ion-label>
+        </ion-item>
+
+        <ion-item-divider>
+          <ion-label>Kategori</ion-label>
+        </ion-item-divider>
+
+        <ion-menu-toggle autoHide="false">
+          <ion-item button="true" routerLink="/categories">
+            <ion-icon slot="start" name="grid-outline" color="secondary"></ion-icon>
+            <ion-label>Semua Kategori</ion-label>
+          </ion-item>
+        </ion-menu-toggle>
+
+        @for (cat of categories(); track cat.id) {
+          <ion-menu-toggle autoHide="false">
+            <ion-item
+              button="true"
+              [routerLink]="['/categories', cat.slug]"
+              [queryParams]="{ name: cat.name }"
+            >
+              <ion-label class="cat-indent">{{ cat.name }}</ion-label>
+            </ion-item>
+          </ion-menu-toggle>
+        }
+
+        <ion-item-divider>
+          <ion-label>
+            @if (auth.session(); as user) {
+              Akun Saya · {{ user.firstName }}
+            } @else {
+              Akun Pelanggan
+            }
+          </ion-label>
+        </ion-item-divider>
+
+        @if (!auth.isLoggedIn()) {
+          <ion-menu-toggle autoHide="false">
+            <ion-item button="true" routerLink="/login">
+              <ion-icon slot="start" name="log-in-outline" color="primary"></ion-icon>
+              <ion-label>Login</ion-label>
+            </ion-item>
+          </ion-menu-toggle>
+          <ion-menu-toggle autoHide="false">
+            <ion-item button="true" routerLink="/signup">
+              <ion-icon slot="start" name="person-add-outline" color="primary"></ion-icon>
+              <ion-label>Registrasi</ion-label>
+            </ion-item>
+          </ion-menu-toggle>
+        } @else {
+          <ion-menu-toggle autoHide="false">
+            <ion-item button="true" routerLink="/orders">
+              <ion-icon slot="start" name="receipt-outline" color="primary"></ion-icon>
+              <ion-label>Pesananku</ion-label>
+            </ion-item>
+          </ion-menu-toggle>
+          <ion-menu-toggle autoHide="false">
+            <ion-item button="true" routerLink="/inbox">
+              <ion-icon slot="start" name="mail-outline" color="primary"></ion-icon>
+              <ion-label>Inbox</ion-label>
+              @if (inbox.unreadCount() > 0) {
+                <ion-badge slot="end" color="danger">{{ inbox.unreadCount() }}</ion-badge>
+              }
+            </ion-item>
+          </ion-menu-toggle>
+          <ion-item button="true" (click)="logout()">
+            <ion-icon slot="start" name="log-out-outline" color="medium"></ion-icon>
+            <ion-label>Logout</ion-label>
+          </ion-item>
+        }
+
+        <ion-item-divider>
+          <ion-label>Mode Offline Demo</ion-label>
+        </ion-item-divider>
+        <ion-item button="true" (click)="confirmResetDemo()">
+          <ion-icon slot="start" name="refresh-outline" color="warning"></ion-icon>
+          <ion-label>Reset Data Demo</ion-label>
+        </ion-item>
+      </ion-list>
+    </ion-content>
+  </ion-menu>
+
+  <ion-router-outlet id="main-content"></ion-router-outlet>
+</ion-app>

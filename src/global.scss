@@ -1,0 +1,82 @@
+@import "@ionic/angular/css/core.css";
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+@import "@ionic/angular/css/display.css";
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
+}
+
+.alif-card {
+  background: var(--ion-card-background);
+  border-radius: var(--alif-radius);
+  box-shadow: var(--alif-card-shadow);
+  border: 1px solid var(--ion-border-color);
+}
+
+.capitalize {
+  text-transform: capitalize;
+}
+
+.stock-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.stock-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--alif-surface-soft);
+  color: var(--ion-text-color);
+
+  &.is-available {
+    background: rgba(52, 199, 89, 0.14);
+    color: var(--ion-color-success);
+  }
+
+  &.is-empty {
+    background: rgba(255, 59, 48, 0.14);
+    color: var(--ion-color-danger);
+  }
+}
+
+.muted-text {
+  color: var(--alif-muted-text);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 48px 24px;
+  color: var(--alif-muted-text);
+
+  ion-icon {
+    font-size: 52px;
+    color: var(--ion-color-secondary);
+    opacity: 0.75;
+    margin-bottom: 12px;
+  }
+
+  h3 {
+    margin: 0 0 6px;
+    color: var(--ion-text-color);
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  p {
+    margin: 0 0 18px;
+    font-size: 14px;
+  }
+}

@@ -1,4 +1,7 @@
 {
-  "name": "alif",
-  "app_id": ""
+  "name": "alif-galeri-hijab",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
 }
