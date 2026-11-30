@@ -9,7 +9,7 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideZoneChangeDetection({ eventCoalescing: true }),
     { provide: RouteReuseStrategy, useClass: IonicRouteStrategy },
-    provideIonicAngular({ mode: 'md' }),
+    provideIonicAngular({ mode: 'ios' }),
     provideRouter(routes, withComponentInputBinding()),
     { provide: STORE_REPOSITORY, useClass: LocalMockStoreRepository },
   ],

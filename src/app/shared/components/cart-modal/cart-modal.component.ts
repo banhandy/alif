@@ -49,10 +49,10 @@ import { formatIdr, formatWeight } from '../../../core/services/currency.util';
   ],
   template: `
     <ion-header>
-      <ion-toolbar color="primary">
+      <ion-toolbar>
         <ion-title>Keranjang Anda</ion-title>
         <ion-buttons slot="end">
-          <ion-button (click)="close()">
+          <ion-button color="primary" (click)="close()">
             <ion-icon name="close-outline" slot="icon-only"></ion-icon>
           </ion-button>
         </ion-buttons>

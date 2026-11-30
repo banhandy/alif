@@ -10,7 +10,7 @@
 @import "@ionic/angular/css/display.css";
 
 body {
-  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
 }
 
 .alif-card {
@@ -42,12 +42,12 @@ body {
   color: var(--ion-text-color);
 
   &.is-available {
-    background: rgba(47, 133, 90, 0.14);
+    background: rgba(52, 199, 89, 0.14);
     color: var(--ion-color-success);
   }
 
   &.is-empty {
-    background: rgba(197, 48, 48, 0.14);
+    background: rgba(255, 59, 48, 0.14);
     color: var(--ion-color-danger);
   }
 }
