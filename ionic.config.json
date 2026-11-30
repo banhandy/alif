@@ -1,0 +1,7 @@
+{
+  "name": "alif-galeri-hijab",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

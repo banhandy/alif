@@ -1,0 +1,29 @@
+.menu-brand {
+  padding: 20px 16px 12px;
+  background: var(--alif-surface-soft);
+  border-bottom: 1px solid var(--ion-border-color);
+  text-align: center;
+
+  img {
+    max-width: 85%;
+    height: auto;
+    display: block;
+    margin: 0 auto 8px;
+  }
+}
+
+.menu-tagline {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--alif-muted-text);
+}
+
+.menu-list {
+  padding-top: 6px;
+}
+
+.cat-indent {
+  padding-left: 14px;
+  font-size: 14px;
+}
