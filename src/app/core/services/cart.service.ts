@@ -5,6 +5,7 @@ import { StorageService } from '../repositories/storage.service';
 import { STORE_REPOSITORY } from '../repositories/store.repository';
 
 const CART_STORAGE_KEY = 'alif_v2_cart';
+const COUPON_STORAGE_KEY = 'alif_v2_coupon';
 
 export interface CartActionResult {
   ok: boolean;
@@ -46,9 +47,15 @@ export class CartService {
     if (this.initialized()) {
       return;
     }
-    const saved = await this.storage.getJson<CartItem[]>(CART_STORAGE_KEY);
+    const [saved, savedCoupon] = await Promise.all([
+      this.storage.getJson<CartItem[]>(CART_STORAGE_KEY),
+      this.storage.getJson<Coupon>(COUPON_STORAGE_KEY),
+    ]);
     if (saved) {
       this.items.set(saved);
+    }
+    if (savedCoupon) {
+      this.appliedCoupon.set(savedCoupon);
     }
     this.initialized.set(true);
   }
@@ -158,7 +165,10 @@ export class CartService {
   async clear(): Promise<void> {
     this.items.set([]);
     this.appliedCoupon.set(null);
-    await this.storage.remove(CART_STORAGE_KEY);
+    await Promise.all([
+      this.storage.remove(CART_STORAGE_KEY),
+      this.storage.remove(COUPON_STORAGE_KEY),
+    ]);
   }
 
   async applyCoupon(code: string): Promise<CartActionResult> {
@@ -192,6 +202,7 @@ export class CartService {
     }
 
     this.appliedCoupon.set(coupon);
+    await this.storage.setJson(COUPON_STORAGE_KEY, coupon);
     return {
       ok: true,
       message: `Kupon ${coupon.code} berhasil diterapkan!`,
@@ -200,6 +211,7 @@ export class CartService {
 
   removeCoupon(): void {
     this.appliedCoupon.set(null);
+    void this.storage.remove(COUPON_STORAGE_KEY);
   }
 
   calculateCouponDiscount(items: CartItem[], coupon: Coupon | null): number {

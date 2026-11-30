@@ -54,6 +54,7 @@ import { CartModalComponent } from '../cart-modal/cart-modal.component';
           </ion-buttons>
         }
       </ion-toolbar>
+      <ng-content></ng-content>
     </ion-header>
   `,
   styles: [

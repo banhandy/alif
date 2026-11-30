@@ -3,7 +3,6 @@ import { Component, OnInit, inject, signal } from '@angular/core';
 import {
   IonChip,
   IonContent,
-  IonHeader,
   IonIcon,
   IonInfiniteScroll,
   IonInfiniteScrollContent,
@@ -24,7 +23,6 @@ import { ProductCardAccordionComponent } from '../../shared/components/product-c
     CommonModule,
     AppHeaderComponent,
     ProductCardAccordionComponent,
-    IonHeader,
     IonToolbar,
     IonSearchbar,
     IonChip,
@@ -36,9 +34,7 @@ import { ProductCardAccordionComponent } from '../../shared/components/product-c
     IonIcon,
   ],
   template: `
-    <app-header title="Toko"></app-header>
-
-    <ion-header>
+    <app-header title="Toko">
       <ion-toolbar>
         <ion-searchbar
           placeholder="Cari hijab, pashmina, khimar..."
@@ -64,7 +60,7 @@ import { ProductCardAccordionComponent } from '../../shared/components/product-c
           </ion-chip>
         }
       </div>
-    </ion-header>
+    </app-header>
 
     <ion-content>
       <ion-refresher slot="fixed" (ionRefresh)="doRefresh($event)">
