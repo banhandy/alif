@@ -1,155 +1,72 @@
-# 📱 Alif Galeri Hijab — Mobile App
+# Alif Galeri Hijab — Mobile App (Ionic 9 + Angular 21 + Capacitor 8)
 
-A mobile e-commerce application for **Alif Galeri Hijab**, built with the Ionic Framework and AngularJS, powered by a WooCommerce backend.
+Aplikasi e-commerce **Alif Galeri Hijab Sidoarjo** (*Pusat Grosir Jilbab & Busana Wanita*), di-refactor dari Ionic 1 / AngularJS / Cordova ke **Ionic 9 + Angular 21 (Standalone + Signals) + Capacitor 8**.
+
+Karena situs lama (`alifgalerihijab.com`) sudah tutup, seluruh data toko kini berjalan di atas lapisan abstraksi `STORE_REPOSITORY` dengan backend bawaan offline (`LocalMockStoreRepository`) yang persisten di perangkat.
 
 ---
 
-## 🚀 Tech Stack
+## Tech Stack
 
 | Layer | Technology |
 |---|---|
-| Framework | [Ionic 1.x](https://ionicframework.com/) |
-| Language | AngularJS (Angular 1.x) |
-| Backend | WooCommerce REST API |
-| Push Notifications | OneSignal |
-| Local Storage | ngStorage |
-| Device APIs | ngCordova |
+| UI Framework | **Ionic 9** (`@ionic/angular@^9.0.14`) |
+| Frontend | **Angular 21 LTS** (`@angular/core@^21.2.26`, Standalone Components, Signals, Reactive Forms) |
+| Icons | **Ionicons 8** (`ionicons@^8.1.1`) |
+| Native Runtime | **Capacitor 8** (`@capacitor/core`, `preferences`, `status-bar`, `keyboard`, `share`) |
+| Unit Testing | **Vitest 4** + `jsdom` |
 
 ---
 
-## ✨ Features
+## Fitur Utama
 
-- **Product Catalog** — Browse products by category or search by name
-- **Product Detail** — View individual product pages
-- **User Authentication** — Sign up and log in
-- **Shopping Cart & Checkout** — Full cart and checkout flow
-- **Order History** — View past orders (`myorder` state)
-- **Push Notifications** — Powered by OneSignal
-- **Search with Filter Bar** — Ionic filter bar integration (`jett.ionic.filter.bar`)
-- **Searchable Select Dropdown** — Custom `ionSearchSelect` directive with modal search
+- **Home & Promo Slider** — Carousel banner, produk unggulan, kategori utama, serta informasi kupon aktif.
+- **Toko & Kategori (`Browse`, `Categories`, `Category`)** — Pencarian real-time, filter chip kategori, pull-to-refresh, infinite scroll, dan accordion variasi warna lengkap dengan perhitungan live **Stok / Keep / Sisa**.
+- **Detail Produk** — Carousel gambar, unduh/bagikan foto produk, spesifikasi & berat (`gram`), pilihan variasi interaktif, dan ulasan pelanggan.
+- **Keranjang & Mesin Kupon (`CartModal`)** — Tambah/kurang jumlah item dengan validasi stok sisa, hitung berat total, dan kupon diskon.
+- **Checkout & Pesananku (`Keep`, `Belum Lunas`, `Lunas`)** — Alamat 34 provinsi Indonesia, pilihan **Keep** (status `pending`, mengunci stok sementara) atau **Bank Transfer** (status `on-hold` / *Belum Lunas*), tombol *Bayar (Transfer)* dan *Batalkan Keep* untuk melepas stok.
+- **Autentikasi & Inbox** — Login, Registrasi pelanggan baru, pengumuman di Inbox dengan badge pesan belum dibaca, dan fitur **Reset Data Demo**.
 
 ---
 
-## 📂 App Structure
+## Akun Demo & Kode Kupon
 
-### Angular Modules
-
-```
-starter                  → Root app module
-starter.services         → Services and shared utilities
-starter.controllers      → Screen controllers (referenced via routes)
-```
-
-### Services
-
-| Service | Description |
-|---|---|
-| `WC` | Initializes and returns a WooCommerce API client instance |
-| `DataLoader` | Generic HTTP GET helper using `$http` |
-
-### Directives
-
-| Directive | Description |
-|---|---|
-| `ionSearchSelect` | Custom searchable dropdown using Ionic Modal. Supports `keyProperty`, `valueProperty`, `title`, `templateUrl`, and `animation` attributes |
+- **Email / Username Demo:** `demo@alifgalerihijab.com` (atau `demo`)
+- **Password Demo:** `demo123` *(tersedia tombol 1-tap "Masuk dengan Akun Demo" di halaman Login)*
+- **Kode Kupon Aktif:**
+  - `ALIF10` — Diskon 10% semua produk (minimal belanja Rp 100.000)
+  - `DISKON15K` — Potongan langsung Rp 15.000 (minimal belanja Rp 75.000)
+  - `PASHMINA20` — Diskon 20% khusus kategori *Pashmina*
+  - `EXPIRED50` — Kupon kedaluwarsa (untuk pengujian validasi)
 
 ---
 
-## 🗺️ App Routes
+## Arsitektur Data Swappable
 
-| Route | URL | Controller | Template |
-|---|---|---|---|
-| `app` | `/app` | `AppCtrl` | `menu.html` |
-| `app.home` | `/app/home` | `HomeCtrl` | `home.html` |
-| `app.browse` | `/app/browse` | `BrowseCtrl` | `browse.html` |
-| `app.categories` | `/app/categories` | `CategoriesCtrl` | `categories.html` |
-| `app.category` | `/app/categories/:categoryID,:categoryName` | `CategoryCtrl` | `category.html` |
-| `app.categorysearch` | `/app/categoriessearch/:searchName` | `CategorySearchCtrl` | `categorysearch.html` |
-| `app.product` | `/app/product/:productID` | `ProductCtrl` | `product.html` |
-| `app.signup` | `/app/signup/` | `SignUpCtrl` | `signup.html` |
-| `app.login` | `/app/login/` | `LoginCtrl` | `login.html` |
-| `app.checkout` | `/app/checkout/` | `CheckoutCtrl` | `checkout.html` |
-| `app.myorder` | `/app/myorder/` | *(see controllers)* | `myorder.html` |
+Seluruh layanan membaca/menulis data melalui token injeksi `STORE_REPOSITORY` ([store.repository.ts](src/app/core/repositories/store.repository.ts)).
+
+- Implementasi default: `LocalMockStoreRepository` ([local-mock-store.repository.ts](src/app/core/repositories/local-mock-store.repository.ts)) menggunakan seed data di [seed-data.ts](src/app/core/data/seed-data.ts) dan penyimpanan lokal via `@capacitor/preferences`.
+- Untuk menyambungkan backend nyata (Supabase, Firebase, atau WooCommerce REST v3) di masa depan, cukup buat implementasi baru dari `StoreRepository` dan ganti provider `STORE_REPOSITORY` di [app.config.ts](src/app/app.config.ts).
 
 ---
 
-## ⚙️ Configuration
-
-### WooCommerce API
-
-The app connects to the WooCommerce store at `http://www.alifgalerihijab.com` using consumer key/secret credentials defined in the `WC` service (`js/services.js`).
-
-> ⚠️ **Security Notice:** API credentials are currently hardcoded in the source. For production builds, move these to environment variables or a secure configuration file and ensure they are excluded from version control via `.gitignore`.
-
-### OneSignal Push Notifications
-
-OneSignal is initialized in the `.run()` block with the app's OneSignal App ID. A callback (`notificationOpenedCallback`) handles deep-linking when a notification is tapped.
-
-### Ionic Config
-
-- Tab bar position is set to `bottom`
-- Keyboard accessory bar is hidden
-- Viewport scroll is disabled when keyboard is open
-- Status bar uses the default style
-
----
-
-## 🛠️ Getting Started
-
-### Prerequisites
-
-- [Node.js](https://nodejs.org/) & npm
-- Ionic CLI: `npm install -g ionic`
-- Cordova: `npm install -g cordova`
-
-### Installation
+## Menjalankan Proyek
 
 ```bash
-# Clone the repository
-git clone https://github.com/your-username/alif-mobile.git
-cd alif-mobile
-
-# Install dependencies
+# Install dependensi
 npm install
 
-# Add target platform
-ionic platform add android
-# or
-ionic platform add ios
+# Jalankan unit test (Vitest)
+npm test
+
+# Jalankan server pengembangan di browser
+npm start
+
+# Build produksi (output ke folder www/)
+npm run build
+
+# Sinkronisasi ke Capacitor (setelah menambahkan platform android/ios)
+npm run cap:sync
 ```
 
-### Running the App
-
-```bash
-# Run in browser
-ionic serve
-
-# Run on Android device/emulator
-ionic run android
-
-# Run on iOS device/emulator
-ionic run ios
-```
-
----
-
-## 📦 Key Dependencies
-
-| Package | Purpose |
-|---|---|
-| `ionic` | UI framework and mobile navigation |
-| `woocommerce-api` | WooCommerce REST API client |
-| `ngStorage` | Local storage with AngularJS |
-| `ngCordova` | Cordova plugin wrappers for Angular |
-| `jett.ionic.filter.bar` | Ionic filter/search bar component |
-| `OneSignal` (Cordova plugin) | Push notification support |
-
----
-
-## 📄 License
-
-This project is proprietary to **Alif Galeri Hijab**. All rights reserved.
-
----
-
-> Built with ❤️ using Ionic + AngularJS + WooCommerce
+> Note: Branch `main` tetap menyimpan kode asli Ionic 1 / AngularJS, sedangkan hasil refactor berada di branch `refactor/ionic-9-angular`.
