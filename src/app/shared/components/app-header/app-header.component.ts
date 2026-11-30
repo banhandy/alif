@@ -45,10 +45,10 @@ import { CartModalComponent } from '../cart-modal/cart-modal.component';
 
         @if (showCart) {
           <ion-buttons slot="end">
-            <ion-button (click)="openCart()" aria-label="Buka Keranjang" class="cart-trigger">
+            <ion-button color="danger" (click)="openCart()" aria-label="Buka Keranjang" class="cart-trigger">
               <ion-icon name="cart-outline" slot="icon-only"></ion-icon>
               @if (cart.totalQty() > 0) {
-                <ion-badge color="primary" class="cart-badge">{{ cart.totalQty() }}</ion-badge>
+                <ion-badge color="danger" class="cart-badge">{{ cart.totalQty() }}</ion-badge>
               }
             </ion-button>
           </ion-buttons>

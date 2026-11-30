@@ -137,7 +137,7 @@ import { AppHeaderComponent } from '../../shared/components/app-header/app-heade
             </ion-button>
             <ion-button
               type="submit"
-              color="primary"
+              color="danger"
               [disabled]="form.invalid || cart.items().length === 0 || submitting()"
             >
               Buat Pesanan

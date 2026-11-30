@@ -171,8 +171,8 @@ import { formatIdr, formatWeight } from '../../../core/services/currency.util';
       <ion-footer>
         <ion-toolbar class="footer-actions">
           <div class="action-grid">
-            <ion-button fill="outline" color="medium" (click)="close()">Kembali</ion-button>
-            <ion-button fill="solid" color="primary" [disabled]="checkingOut()" (click)="checkout()">
+            <ion-button fill="outline" color="secondary" (click)="close()">Kembali</ion-button>
+            <ion-button fill="solid" color="danger" [disabled]="checkingOut()" (click)="checkout()">
               Pesan Sekarang
             </ion-button>
           </div>

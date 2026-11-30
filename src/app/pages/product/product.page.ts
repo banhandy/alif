@@ -181,7 +181,7 @@ import {
               <strong>{{ formatPrice(activePrice()) }}</strong>
             </div>
             <ion-button
-              color="primary"
+              color="danger"
               [disabled]="!canAddToCart()"
               (click)="addToCart()"
             >

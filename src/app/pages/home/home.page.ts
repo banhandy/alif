@@ -80,7 +80,7 @@ import {
 
         <div class="section-header">
           <h2>Belanja Sesuai Kategori</h2>
-          <ion-button size="small" fill="clear" color="primary" routerLink="/categories">
+          <ion-button size="small" fill="clear" color="danger" routerLink="/categories">
             Lihat Semua
           </ion-button>
         </div>

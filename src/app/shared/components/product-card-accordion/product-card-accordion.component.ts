@@ -60,7 +60,7 @@ import { formatIdr } from '../../../core/services/currency.util';
         @if (product.variations.length === 0) {
           <ion-button
             slot="end"
-            color="primary"
+            color="danger"
             [disabled]="product.availableQty <= 0"
             (click)="addSimple()"
             aria-label="Tambah ke keranjang"
@@ -102,7 +102,7 @@ import { formatIdr } from '../../../core/services/currency.util';
               </div>
               <ion-button
                 size="small"
-                color="primary"
+                color="danger"
                 [disabled]="variation.availableQty <= 0"
                 (click)="addVariation(variation)"
               >
