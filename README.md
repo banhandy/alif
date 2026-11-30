@@ -1,8 +1,16 @@
 # Alif Galeri Hijab — Mobile App (Ionic 9 + Angular 21 + Capacitor 8)
 
-Aplikasi e-commerce **Alif Galeri Hijab Sidoarjo** (*Pusat Grosir Jilbab & Busana Wanita*), di-refactor dari Ionic 1 / AngularJS / Cordova ke **Ionic 9 + Angular 21 (Standalone + Signals) + Capacitor 8**.
+Aplikasi e-commerce **Alif Galeri Hijab Sidoarjo** (*Pusat Grosir Jilbab & Busana Wanita*), di-refactor ke **Ionic 9 + Angular 21 (Standalone + Signals) + Capacitor 8** dengan tema **Original Ionic Apple iOS White**.
 
-Karena situs lama (`alifgalerihijab.com`) sudah tutup, seluruh data toko kini berjalan di atas lapisan abstraksi `STORE_REPOSITORY` dengan backend bawaan offline (`LocalMockStoreRepository`) yang persisten di perangkat.
+---
+
+## Latar Belakang & Video Showcase (2016)
+
+Proyek ini awalnya dibuat pada tahun **2016** sebagai proyek eksperimen untuk menguji integrasi **WooCommerce REST API** dengan **Ionic Platform** (Ionic 1 / AngularJS / Cordova) untuk toko **Alif Galeri Hijab**.
+
+- **Video Showcase / Panduan Pengguna (2016):** [Tonton di YouTube — Alif Galeri Hijab App Showcase](https://www.youtube.com/watch?v=Pv9daPSF6TU) *(menunjukkan alur penggunaan aplikasi seperti jelajah produk, variasi warna & stok keep, keranjang, checkout, serta pesanan)*.
+
+Karena situs lama (`alifgalerihijab.com`) sudah tutup, versi refactor ini mengganti koneksi WooCommerce/WordPress lama dengan lapisan abstraksi `STORE_REPOSITORY` dan backend bawaan offline (`LocalMockStoreRepository`) yang persisten di perangkat.
 
 ---
 
@@ -10,7 +18,7 @@ Karena situs lama (`alifgalerihijab.com`) sudah tutup, seluruh data toko kini be
 
 | Layer | Technology |
 |---|---|
-| UI Framework | **Ionic 9** (`@ionic/angular@^9.0.14`) |
+| UI Framework | **Ionic 9** (`@ionic/angular@^9.0.14`, Apple iOS White theme) |
 | Frontend | **Angular 21 LTS** (`@angular/core@^21.2.26`, Standalone Components, Signals, Reactive Forms) |
 | Icons | **Ionicons 8** (`ionicons@^8.1.1`) |
 | Native Runtime | **Capacitor 8** (`@capacitor/core`, `preferences`, `status-bar`, `keyboard`, `share`) |
